@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Simulador de Campeonatos Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🏆 Arena Simulator Pro</h1>
+        <p>Simule a Fase de Grupos completa até o grande campeão!</p>
+    </header>
+
+    <main class="container">
+        <section class="controls-panel">
+            <div class="select-box">
+                <label for="tournament-select">Escolha o Campeonato:</label>
+                <select id="tournament-select">
+                    <option value="copa">🌍 Copa do Mundo</option>
+                    <option value="champions">⭐ UEFA Champions League</option>
+                    <option value="brasileirao">🇧🇷 Brasileirão - Fase Decisiva</option>
+                </select>
+            </div>
+            <button id="btn-reset" class="btn-secondary">Reiniciar Tudo</button>
+        </section>
+
+        <div id="simulation-status" class="status-alert hidden">
+            <div class="spinner"></div>
+            <span id="status-text">Simulando partidas...</span>
+        </div>
+
+        <section id="fase-grupos" class="fase-section">
+            <h2>📊 Fase de Grupos (3 Rodadas)</h2>
+            <button id="btn-sim-grupos" class="btn-primary">Simular Fase de Grupos</button>
+
+            <div class="grupos-grid">
+                <div class="grupo-container">
+                    <h3>Grupo A</h3>
+                    <table class="tabela-classificacao" id="tabela-grupoA">
+                        <thead>
+                            <tr>
+                                <th>Pos</th>
+                                <th>Time</th>
+                                <th>P</th>
+                                <th>V</th>
+                                <th>E</th>
+                                <th>D</th>
+                                <th>SG</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpo-grupoA">
+                            </tbody>
+                    </table>
+                </div>
+
+                <div class="grupo-container">
+                    <h3>Grupo B</h3>
+                    <table class="tabela-classificacao" id="tabela-grupoB">
+                        <thead>
+                            <tr>
+                                <th>Pos</th>
+                                <th>Time</th>
+                                <th>P</th>
+                                <th>V</th>
+                                <th>E</th>
+                                <th>D</th>
+                                <th>SG</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpo-grupoB">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="fase-mata-mata" class="fase-section disabled-section">
+            <h2>⚔️ Fase Eliminatória</h2>
+            <p class="aviso-fase">Classifique os times na Fase de Grupos primeiro!</p>
+
+            <div class="bracket-grid">
+                <div class="match-card" id="match-sf1">
+                    <h4>Semifinal 1</h4>
+                    <div class="team-row">
+                        <span id="sf1-t1-flag">❓</span>
+                        <span id="sf1-t1-name" class="team-name">1º do Grupo A</span>
+                        <span id="sf1-t1-score" class="score-display">-</span>
+                    </div>
+                    <div class="match-divider">VS</div>
+                    <div class="team-row">
+                        <span id="sf1-t2-flag">❓</span>
+                        <span id="sf1-t2-name" class="team-name">2º do Grupo B</span>
+                        <span id="sf1-t2-score" class="score-display">-</span>
+                    </div>
+                    <button id="btn-sf1" class="btn-action" disabled onclick="simularMataMata('sf1')">Simular SF1</button>
+                </div>
+
+                <div class="match-card final-card">
+                    <h3 style="color: #f59e0b; text-align: center; margin-bottom: 10px;">👑 GRANDE FINAL 👑</h3>
+                    <div class="team-row">
+                        <span id="f-t1-flag">❓</span>
+                        <span id="f-t1-name" class="team-name">Vencedor SF1</span>
+                        <span id="f-t1-score" class="score-display">-</span>
+                    </div>
+                    <div class="match-divider">VS</div>
+                    <div class="team-row">
+                        <span id="f-t2-flag">❓</span>
+                        <span id="f-t2-name" class="team-name">Vencedor SF2</span>
+                        <span id="f-t2-score" class="score-display">-</span>
+                    </div>
+                    <button id="btn-final" class="btn-action final-btn" disabled onclick="simularMataMata('final')">Simular Grande Final</button>
+                </div>
+
+                <div class="match-card" id="match-sf2">
+                    <h4>Semifinal 2</h4>
+                    <div class="team-row">
+                        <span id="sf2-t1-flag">❓</span>
+                        <span id="sf2-t1-name" class="team-name">1º do Grupo B</span>
+                        <span id="sf2-t1-score" class="score-display">-</span>
+                    </div>
+                    <div class="match-divider">VS</div>
+                    <div class="team-row">
+                        <span id="sf2-t2-flag">❓</span>
+                        <span id="sf2-t2-name" class="team-name">2º do Grupo A</span>
+                        <span id="sf2-t2-score" class="score-display">-</span>
+                    </div>
+                    <button id="btn-sf2" class="btn-action" disabled onclick="simularMataMata('sf2')">Simular SF2</button>
+                </div>
+            </div>
+
+            <div id="champion-box" class="champion-box hidden">
+                <h2>🏆 PARABÉNS AO CAMPEÃO 🏆</h2>
+                <div id="champion-display"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
